@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>はあって言うゲーム</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="home" class="screen">
+      <h1>はあって<ruby>言<rt>い</rt></ruby>うゲーム</h1>
+      <div class="face" aria-hidden="true">😄</div>
+      <p>おだいの かおを 2びょう キープ！</p>
+      <p>赤くなったら「はあ」と いおう</p>
+      <p class="muted">赤くなったら かおを ゆるめて OK</p>
+      <button id="start">スタート</button>
+      <p id="error" role="alert"></p>
+    </section>
+
+    <section id="game" class="screen" hidden>
+      <h1>はあって言うゲーム</h1>
+      <div class="layout">
+        <div class="panel">
+          <p id="count" class="muted"></p>
+          <h2 id="prompt"></h2>
+          <div id="word">はあ</div>
+          <div id="hint"></div>
+          <progress id="meter" max="2" value="0"
+            aria-label="表情をキープした時間"></progress>
+          <p id="status" role="status"></p>
+          <button id="retry" hidden>マイクを もういちど</button>
+          <button id="back" class="secondary">スタートにもどる</button>
+        </div>
+        <div class="camera">
+          <video id="video" autoplay muted playsinline></video>
+        </div>
+      </div>
+    </section>
+
+    <section id="done" class="screen" hidden>
+      <p id="score"></p>
+      <h1><ruby>全問正解<rt>ぜんもんせいかい</rt></ruby>！</h1>
+      <p>おめでとう！</p>
+      <button id="again">スタートにもどる</button>
+    </section>
+  </main>
+  <div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
